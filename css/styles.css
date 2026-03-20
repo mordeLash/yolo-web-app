@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #111;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Glassmorphism Control Panel */
+.control-panel {
+    position: absolute;
+    top: 20px;
+    z-index: 100;
+    background: rgba(30, 30, 30, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    color: #ccc;
+}
+
+select, button {
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+select:hover, button:hover { background: #444; }
+button.active { background: #d32f2f; border-color: #f44336; }
+
+.stats {
+    border-left: 1px solid #555;
+    padding-left: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#actualFps { color: #00FF00; }
+#statusText { color: #FFaa00; font-size: 12px; margin-top: 4px; }
+
+/* Camera Container */
+.container {
+    position: relative;
+    width: 640px;
+    height: 480px;
+    margin-top: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+}
+
+video, canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+
+/* Dynamically flipped via JS for front camera */
+.mirrored { transform: scaleX(-1); }

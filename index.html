@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro YOLO Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+</head>
+<body>
+
+    <div class="control-panel">
+        <div class="control-group">
+            <label>Model:</label>
+            <select id="modelSelect">
+                <option value="./models/vbn11_web_model/model.json">Volleyball (Custom)</option>
+                <option value="./models/yolov11n_web_model/model.json">Standard COCO (80 Classes)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label>Target FPS: <span id="targetFpsLabel">30</span></label>
+            <input type="range" id="fpsSlider" min="1" max="60" value="30">
+        </div>
+
+        <div class="control-group">
+            <button id="cameraToggle">Switch Camera</button>
+            <button id="togglePlay" class="active">Pause Tracking</button>
+        </div>
+
+        <div class="stats">
+            <div>Actual FPS: <span id="actualFps">0</span></div>
+            <div id="statusText">Loading...</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <video id="webcam" width="640" height="480" autoplay muted playsinline></video>
+        <canvas id="overlay" width="640" height="480"></canvas>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
