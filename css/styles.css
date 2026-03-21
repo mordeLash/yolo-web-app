@@ -1,8 +1,112 @@
 body {
-    background: radial-gradient(circle at top, #2f2f40, #0d0d14 45%, #090b10 100%);
-    min-height: 100vh;
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: radial-gradient(circle at top, #2f2f40, #0d0d14 45%, #090b10 100%);
+    color: #f7f7f7;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    padding: 10px;
 }
 
+/* Glassmorphism Control Panel */
+.control-panel {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: min(95vw, 960px);
+    background: rgba(20, 20, 30, 0.8);
+    backdrop-filter: blur(12px);
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #ddd;
+    min-width: 130px;
+}
+
+label { font-weight: 600; color: #f5f5f5; }
+
+select, button, input[type='range'] {
+    background: #1e1e2b;
+    color: #f2f2f2;
+    border: 1px solid #4b4b64;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+input[type='range'] { padding: 3px 0; }
+
+select:hover, button:hover { background: #2b2b3d; }
+button.active { background: #d32f2f; border-color: #f44336; }
+
+.stats {
+    border-left: 1px solid #555;
+    padding-left: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f9f9f9;
+    min-width: 150px;
+}
+
+#actualFps { color: #4dff6f; font-weight: bold; }
+#detectionFps { color: #6f9dff; font-weight: bold; }
+#statusText { color: #ffd96f; font-size: 12px; margin-top: 3px; }
+
+.container {
+    position: relative;
+    width: min(96vw, 920px);
+    aspect-ratio: 4 / 3;
+    margin-top: 130px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+#webcam, #overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+canvas { z-index: 2; pointer-events: none; }
+video { z-index: 1; background: #000; }
+
 .mirrored { transform: scaleX(-1); }
+
+@media (max-width: 700px) {
+    .control-panel {
+        top: 0;
+        transform: none;
+        left: 0;
+        width: calc(100vw - 10px);
+        margin: 5px;
+        flex-direction: column;
+        border-radius: 10px;
+    }
+
+    .control-group { min-width: 100%; }
+
+    .container { margin-top: 170px; }
+}
