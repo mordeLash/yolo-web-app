@@ -4,41 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pro YOLO Tracker</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <div class="control-panel">
-        <div class="control-group">
-            <label>Model:</label>
-            <select id="modelSelect">
-                <option value="./models/vbn11_web_model/model.json">Volleyball (Custom)</option>
-                <option value="./models/yolov11n_web_model/model.json">Standard COCO (80 Classes)</option>
-            </select>
-        </div>
+    <div class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-4xl px-4">
+        <div class="bg-black/80 backdrop-blur-lg rounded-2xl p-4 shadow-2xl border border-white/10 flex flex-wrap gap-4 items-center justify-center">
+            <div class="flex flex-col gap-2 min-w-[130px]">
+                <label class="text-sm font-semibold text-gray-300">Model:</label>
+                <select id="modelSelect" class="bg-gray-800 text-white border border-gray-600 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="./models/vbn11_web_model/model.json">Volleyball (Custom)</option>
+                    <option value="./models/yolov11n_web_model/model.json">Standard COCO (80 Classes)</option>
+                </select>
+            </div>
 
-        <div class="control-group">
-            <label>Target FPS: <span id="targetFpsLabel">30</span></label>
-            <input type="range" id="fpsSlider" min="1" max="60" value="30">
-        </div>
+            <div class="flex flex-col gap-2 min-w-[130px]">
+                <label class="text-sm font-semibold text-gray-300">Detection FPS: <span id="detectionFpsLabel" class="text-blue-400">3</span></label>
+                <input type="range" id="detectionFpsSlider" min="0.5" max="10" step="0.5" value="3" class="w-full">
+            </div>
 
-        <div class="control-group">
-            <button id="cameraToggle">Switch Camera</button>
-            <button id="togglePlay" class="active">Pause Tracking</button>
-        </div>
+            <div class="flex flex-col gap-2 min-w-[130px]">
+                <label class="text-sm font-semibold text-gray-300">Display FPS: <span id="targetFpsLabel" class="text-green-400">30</span></label>
+                <input type="range" id="fpsSlider" min="10" max="60" value="30" class="w-full">
+            </div>
 
-        <div class="stats">
-            <div>Actual FPS: <span id="actualFps">0</span></div>
-            <div id="statusText">Loading...</div>
+            <div class="flex gap-2">
+                <button id="cameraToggle" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">Switch Camera</button>
+                <button id="togglePlay" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors active">Pause Tracking</button>
+            </div>
+
+            <div class="border-l border-gray-600 pl-4 flex flex-col gap-1 min-w-[150px]">
+                <div class="text-sm font-bold text-green-400">Display FPS: <span id="actualFps">0</span></div>
+                <div class="text-sm font-bold text-blue-400">Detection FPS: <span id="detectionFps">0</span></div>
+                <div class="text-xs text-yellow-400 mt-1" id="statusText">Loading...</div>
+            </div>
         </div>
     </div>
 
-    <div class="container">
-        <video id="webcam" width="640" height="480" autoplay muted playsinline></video>
-        <canvas id="overlay" width="640" height="480"></canvas>
+    <div class="relative w-full max-w-4xl aspect-video mx-auto mt-32 rounded-2xl overflow-hidden shadow-2xl bg-black">
+        <video id="webcam" autoplay muted playsinline class="absolute inset-0 w-full h-full object-contain"></video>
+        <canvas id="overlay" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
     </div>
 
+    <script src="js/camera.js"></script>
+    <script src="js/yoloModel.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
