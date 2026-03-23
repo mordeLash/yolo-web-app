@@ -45,6 +45,11 @@
         <canvas id="overlay" width="640" height="480"></canvas>
     </div>
 
+    <!-- Module load order matters: config → camera → detector → renderer → app -->
+    <script src="js/config.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/detector.js"></script>
+    <script src="js/renderer.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
